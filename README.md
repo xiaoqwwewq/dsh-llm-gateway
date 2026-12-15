@@ -1,5 +1,7 @@
 # dsh-llm-gateway
 
+> 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
 把 DeepSeek Harness（DSH）里**已经接好的每一个模型**，用一个本机 OpenAI 兼容端点暴露出来。
 Codex、ChatGPT 桌面端、任何 OpenAI SDK 都能直接用它，模型就是 DSH 模型选择器里那一批。
 
