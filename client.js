@@ -220,6 +220,86 @@ window.__ModuleLoader__.load({
         phSmtpHost: 'smtp.qq.com',
         phEmail: 'you@example.com',
         phSmtpPass: '应用专用密码',
+        // MODEL_MAP_PATCH: 模型映射页词表
+        mapNav: '模型映射',
+        mapTitle: '模型映射',
+        mapSubtitle: '把 DSH 已接入的模型映射成对外可调用的模型。对外 ID 保持稳定，展示名按下面的片段生成；保存后立即生效，网关不重启。',
+        mapLoading: '读取模型目录中…',
+        mapRetry: '重试',
+        mapLoadFailed: '读取模型目录失败：{message}',
+        mapStatusModels: '{count} 个模型对外可见',
+        mapModeLabel: '导出方式',
+        mapModeAll: '全部模型 + 映射覆盖',
+        mapModeMapped: '只导出启用的映射',
+        mapModeAllHint: '未映射的模型照常导出；映射项覆盖展示名、对外 ID 和标签。同一来源可以有多条映射。',
+        mapModeMappedHint: '只有下面启用的映射会出现在 /v1/models；未映射的模型不再导出。',
+        mapNameShape: '对外展示名结构',
+        mapNameShapeHint: '勾选片段并调整顺序；免费时自动省略倍率，限时过期后自动隐藏「限时」。',
+        mapSeparator: '分隔符',
+        mapPreview: '名字预览',
+        mapPreviewHint: '示例展示名，实际值来自下面的映射项。',
+        mapNameNoParts: '没有勾选任何片段，展示名会回落到模型名称。',
+        mapPartProvider: '提供商',
+        mapPartModel: '模型名称',
+        mapPartMultiplier: '倍率',
+        mapPartLimited: '限时',
+        mapPartFree: '免费',
+        mapPartLevel: '等级',
+        mapMappings: '映射列表',
+        mapMappingCount: '{count} 条，启用 {enabled} 条',
+        mapAdd: '添加映射',
+        mapSourceProvider: '提供商',
+        mapSourceModel: '模型',
+        mapChooseProvider: '选择提供商…',
+        mapChooseModel: '选择模型…',
+        mapProviderOption: '{provider}（{count} 个模型）',
+        mapAddPlaceholder: '选择一个 DSH 模型…',
+        mapAddNone: '当前没有可用的 DSH 模型',
+        mapEmpty: '还没有映射。先添加一个模型。',
+        mapEnabled: '启用',
+        mapDisabled: '停用',
+        mapRemove: '删除',
+        mapExpand: '展开',
+        mapCollapse: '收起',
+        mapExpandAll: '全部展开',
+        mapCollapseAll: '全部收起',
+        mapNavTitle: '快捷目录',
+        mapNavLabel: '映射导航',
+        mapNavEmpty: '还没有映射',
+        mapUnnamed: '未命名',
+        mapSource: '来源模型（DSH provider / model）',
+        mapSourceMissing: '当前不可用（请重新选择来源）',
+        mapUnavailable: '来源模型当前不在 DSH 目录里；保存后该映射会被跳过。',
+        mapAlias: '对外模型 ID',
+        mapAliasPlaceholder: '留空沿用原 ID：{id}',
+        mapAliasHint: '客户端请求里的 model 用它；留空使用 DSH 原 ID。修改后旧 ID 会失效。',
+        mapIdFollowsName: '对外 ID 使用对外名称',
+        mapIdFollowsNameHint: '开启后，每条映射的调用 ID 直接等于对外名称；修改名称（倍率、限时、等级等）会同步改变调用 ID，旧 ID 会失效。',
+        mapAliasFollowsName: '跟随对外名称',
+        mapAliasFollowsNameHint: '已开启「对外 ID 使用对外名称」，这里无需填写。',
+        mapProviderLabel: '提供商标识',
+        mapModelLabel: '模型显示名',
+        mapLevel: '等级',
+        mapLevelPlaceholder: '如 L1 / 旗舰',
+        mapMultiplier: '倍率',
+        mapLimited: '限时',
+        mapLimitedUntil: '截止日期（可选）',
+        mapFree: '免费',
+        mapNamePreview: '对外名称',
+        mapIdPreview: '调用 ID',
+        mapLimitedExpired: '限时已过期，名字里的「限时」会自动隐藏。',
+        mapSaving: '保存中…',
+        mapSaved: '映射已保存并立即生效',
+        mapSaveFailed: '保存失败：{message}',
+        mapErrorsBlocked: '有冲突，先修正后再保存',
+        mapSave: '保存映射',
+        mapDirty: '有未保存改动',
+        mapSavedState: '已保存',
+        mapDiscard: '放弃修改',
+        mapDuplicateAlias: '对外 ID 重复：{alias}（同一来源的多条映射请用不同 ID）',
+        mapMissingSources: '有 {count} 条启用的映射找不到来源模型，保存后会被跳过。',
+        mapMoveUp: '上移',
+        mapMoveDown: '下移',
       },
       en: {
         nav: 'GatewayNotify',
@@ -383,6 +463,86 @@ window.__ModuleLoader__.load({
         phSmtpHost: 'smtp.qq.com',
         phEmail: 'you@example.com',
         phSmtpPass: 'app-specific password',
+        // MODEL_MAP_PATCH: model map page dictionary
+        mapNav: 'Model map',
+        mapTitle: 'Model mapping',
+        mapSubtitle: 'Expose DSH models under stable public IDs and build their display names from the parts below. Changes apply immediately without restarting the gateway.',
+        mapLoading: 'Loading models…',
+        mapRetry: 'Retry',
+        mapLoadFailed: 'Could not read models: {message}',
+        mapStatusModels: '{count} models exposed',
+        mapModeLabel: 'Export mode',
+        mapModeAll: 'All models + mapped overrides',
+        mapModeMapped: 'Only enabled mappings',
+        mapModeAllHint: 'Unmapped models stay exported; mappings override display name, public ID and labels. One source may have several mappings.',
+        mapModeMappedHint: 'Only enabled mappings appear in /v1/models; unmapped models are hidden.',
+        mapNameShape: 'Display name structure',
+        mapNameShapeHint: 'Tick parts and change their order. Multiplier is omitted when free; an expired limited-time tag is hidden.',
+        mapSeparator: 'Separator',
+        mapPreview: 'Name preview',
+        mapPreviewHint: 'Example name; real values come from the mappings below.',
+        mapNameNoParts: 'No parts are selected, so the display name falls back to the model name.',
+        mapPartProvider: 'Provider',
+        mapPartModel: 'Model name',
+        mapPartMultiplier: 'Multiplier',
+        mapPartLimited: 'Limited time',
+        mapPartFree: 'Free',
+        mapPartLevel: 'Level',
+        mapMappings: 'Mappings',
+        mapMappingCount: '{count} total, {enabled} enabled',
+        mapAdd: 'Add mapping',
+        mapSourceProvider: 'Provider',
+        mapSourceModel: 'Model',
+        mapChooseProvider: 'Choose a provider…',
+        mapChooseModel: 'Choose a model…',
+        mapProviderOption: '{provider} ({count} models)',
+        mapAddPlaceholder: 'Choose a DSH model…',
+        mapAddNone: 'No DSH models are available',
+        mapEmpty: 'No mappings yet. Add a model first.',
+        mapEnabled: 'Enabled',
+        mapDisabled: 'Disabled',
+        mapRemove: 'Delete',
+        mapExpand: 'Expand',
+        mapCollapse: 'Collapse',
+        mapExpandAll: 'Expand all',
+        mapCollapseAll: 'Collapse all',
+        mapNavTitle: 'Quick index',
+        mapNavLabel: 'Mapping navigation',
+        mapNavEmpty: 'No mappings yet',
+        mapUnnamed: 'Unnamed',
+        mapSource: 'Source model (DSH provider / model)',
+        mapSourceMissing: 'Unavailable — choose another source',
+        mapUnavailable: 'This source is not in the current DSH catalog; the mapping will be skipped after saving.',
+        mapAlias: 'Public model ID',
+        mapAliasPlaceholder: 'Leave empty to keep the original ID: {id}',
+        mapAliasHint: 'Clients use this as the model field; leave empty for the DSH public ID. Changing it breaks the old ID.',
+        mapIdFollowsName: 'Use public name as model ID',
+        mapIdFollowsNameHint: 'When on, each mapping call ID equals its public name. Changing the name (multiplier, limited time, level, etc.) also changes the call ID and breaks the old one.',
+        mapAliasFollowsName: 'Follows the public name',
+        mapAliasFollowsNameHint: '“Use public name as model ID” is on; this field is not needed.',
+        mapProviderLabel: 'Provider label',
+        mapModelLabel: 'Model label',
+        mapLevel: 'Level',
+        mapLevelPlaceholder: 'e.g. L1 / flagship',
+        mapMultiplier: 'Multiplier',
+        mapLimited: 'Limited time',
+        mapLimitedUntil: 'End date (optional)',
+        mapFree: 'Free',
+        mapNamePreview: 'Public name',
+        mapIdPreview: 'Call ID',
+        mapLimitedExpired: 'The limited-time offer has expired, so the tag is hidden.',
+        mapSaving: 'Saving…',
+        mapSaved: 'Mapping saved and applied',
+        mapSaveFailed: 'Save failed: {message}',
+        mapErrorsBlocked: 'Resolve the conflicts before saving',
+        mapSave: 'Save mapping',
+        mapDirty: 'Unsaved changes',
+        mapSavedState: 'Saved',
+        mapDiscard: 'Discard changes',
+        mapDuplicateAlias: 'Duplicate public ID: {alias} (use different IDs for multiple mappings of one source)',
+        mapMissingSources: '{count} enabled mappings have no matching source and will be skipped after saving.',
+        mapMoveUp: 'Move up',
+        mapMoveDown: 'Move down',
       },
     }
 
@@ -892,6 +1052,67 @@ window.__ModuleLoader__.load({
 
 /* 系统开了「减少动态效果」就不闪，只留一层短暂的静态罩子。
    硬闪对前庭敏感人群不友好，这个让步比「照配置闪」更重要。 */
+/* MODEL_MAP_PATCH: 模型映射页样式（全部复用宿主主题变量） */
+.lg-map-card { border: 1px solid var(--dsw-alias-border-l2, rgba(128,128,128,.22));
+  border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.lg-map-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.lg-map-head > .lg-btn-ghost { margin-left: auto; }
+.lg-map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.lg-map-grid .lg-field { margin-bottom: 0; }
+/* 「添加映射」：先选提供商，再选该提供商下的模型，最后点按钮。 */
+.lg-map-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 8px 10px; align-items: end; margin-bottom: 6px; }
+.lg-map-add .lg-field { margin-bottom: 0; }
+.lg-map-checks { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 16px; margin-top: 8px; }
+.lg-map-checks > .lg-row { margin-bottom: 0; }
+.lg-map-preview { margin-top: 10px; padding: 8px 10px; border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-1, rgba(128,128,128,.08));
+  border: 1px dashed var(--dsw-alias-border-l2, rgba(128,128,128,.28)); }
+.lg-map-name { font-size: 13px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+.lg-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
+  border-radius: 999px; font-size: 12px; opacity: .8;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128,128,128,.28)); }
+.lg-chip.on { color: var(--dsw-alias-brand-primary, #2b7fff); border-color: currentColor; opacity: 1; }
+.lg-chip input[type="checkbox"], .lg-chip input[type="radio"] {
+  margin: 0; accent-color: var(--dsw-alias-brand-primary, #2b7fff); }
+.lg-part-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.lg-mini { padding: 1px 7px; font-size: 12px; font-family: inherit; color: inherit;
+  background: transparent; border-radius: 5px; cursor: pointer;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128,128,128,.3)); }
+.lg-mini:hover { background: rgba(128,128,128,.1); }
+.lg-mini:disabled { opacity: .35; cursor: default; }
+/* 映射列表：左边是「对外名称」导航，右边是添加区 + 可折叠卡片。 */
+.lg-map-layout { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 12px; align-items: start; }
+.lg-map-main { min-width: 0; }
+.lg-map-nav { position: sticky; top: 8px; max-height: 62vh; overflow: auto;
+  padding: 8px; border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-1, rgba(128,128,128,.06));
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128,128,128,.2)); }
+.lg-map-nav-title { font-size: 12px; font-weight: 600; opacity: .78; margin-bottom: 6px; }
+.lg-map-nav-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.lg-map-nav-list { display: flex; flex-direction: column; gap: 2px; }
+.lg-map-nav-item { display: flex; align-items: center; gap: 6px; width: 100%;
+  padding: 4px 6px; margin: 0; border: none; border-radius: 5px;
+  background: transparent; color: inherit; font: inherit; font-size: 12px;
+  text-align: left; cursor: pointer; }
+.lg-map-nav-item:hover { background: rgba(128,128,128,.14); }
+.lg-map-nav-item.active { background: rgba(128,128,128,.12); }
+.lg-map-nav-item.off { opacity: .5; }
+.lg-map-nav-dot { width: 6px; height: 6px; border-radius: 999px; flex: none;
+  background: var(--dsw-alias-state-idle-primary, #8a8a8a); }
+.lg-map-nav-dot.on { background: var(--dsw-alias-state-success-primary, #1a9d55); }
+.lg-map-nav-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-map-summary { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 2px 0 0;
+  font-size: 11.5px; opacity: .64; line-height: 1.5; }
+.lg-map-nav .lg-hint { margin: 0; font-size: 11.5px; }
+@media (max-width: 720px) {
+  .lg-map-layout { grid-template-columns: 1fr; }
+  .lg-map-nav { position: static; max-height: 30vh; }
+}
+@media (max-width: 620px) {
+  .lg-map-grid { grid-template-columns: 1fr; }
+  .lg-map-add { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: reduce) {
   .lg-flash-veil.on { animation: none; opacity: ${FLASH_PEAK * 0.49}; }
 }
@@ -1897,6 +2118,974 @@ window.__ModuleLoader__.load({
       )
     }
 
+    /* -------------------------- 模型映射页 -------------------------- */
+    // MODEL_MAP_PATCH: 与 Host 侧 src/model-map.js 的展示名规则保持同构。
+    // 之所以客户端的 client.js 里再写一份，是因为浏览器运行环境拿不到 Host
+    // 的 ES 模块；两边规则必须一起改，否则页面预览与实际 /v1/models 不一致。
+    const MAP_ALL_PARTS = ['provider', 'model', 'multiplier', 'limited', 'free', 'level']
+    const MAP_PART_LABEL_KEYS = {
+      provider: 'mapPartProvider',
+      model: 'mapPartModel',
+      multiplier: 'mapPartMultiplier',
+      limited: 'mapPartLimited',
+      free: 'mapPartFree',
+      level: 'mapPartLevel',
+    }
+    const MAP_EMPTY = {
+      // 对外只允许映射列表里的模型；这个字段保留只为兼容旧配置文件。
+      mode: 'mapped',
+      // 关闭时用 alias / DSH 原 ID；打开后调用 ID 直接等于对外名称。
+      idFollowsName: false,
+      parts: [...MAP_ALL_PARTS],
+      separator: ' · ',
+      mappings: [],
+    }
+
+    function mapSourceKey(provider, model) {
+      return `${provider}\u0000${model}`
+    }
+
+    /** 卡片 DOM id：映射 id 可能带任意字符，encodeURIComponent 后保证是合法 id。 */
+    function mapCardDomId(id) {
+      return `lg-map-card-${encodeURIComponent(String(id))}`
+    }
+
+    function mapTodayStamp(now) {
+      const date = new Date(now)
+      const pad = value => String(value).padStart(2, '0')
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+    }
+
+    function mapLimitedActive(mapping, now = Date.now()) {
+      if (mapping?.limited !== true) return false
+      if (typeof mapping.limitedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(mapping.limitedUntil)) {
+        return mapping.limitedUntil >= mapTodayStamp(now)
+      }
+      return true
+    }
+
+    function mapMultiplierText(mapping) {
+      const number = Number(mapping?.multiplier)
+      if (!Number.isFinite(number)) return ''
+      return `${Number(number.toFixed(4))}×`
+    }
+
+    function mapDisplayName(mapping, config, now = Date.now()) {
+      if (mapping === null || typeof mapping !== 'object') return ''
+      const parts = Array.isArray(config?.parts) ? config.parts : MAP_ALL_PARTS
+      const segments = []
+      for (const part of parts) {
+        if (part === 'provider') segments.push(mapping.provider ?? '')
+        else if (part === 'model') segments.push(mapping.model ?? '')
+        else if (part === 'multiplier') {
+          if (mapping.free !== true) segments.push(mapMultiplierText(mapping))
+        } else if (part === 'limited') {
+          if (mapLimitedActive(mapping, now)) {
+            segments.push(mapping.limitedUntil ? `限时至 ${mapping.limitedUntil}` : '限时')
+          }
+        } else if (part === 'free') {
+          if (mapping.free === true) segments.push('免费')
+        } else if (part === 'level') {
+          segments.push(mapping.level ?? '')
+        }
+      }
+      const separator = typeof config?.separator === 'string' ? config.separator : ' · '
+      const composed = segments
+        .filter(part => typeof part === 'string' && part.trim() !== '')
+        .join(separator)
+      return composed || mapping.model || mapping.sourceModel || ''
+    }
+
+    /** 与 Host validateModelMap 同构：只统计启用的映射，未映射模型不导出。 */
+    function mapExposedRecords(config, available) {
+      const out = []
+      const bases = Array.isArray(available) ? available : []
+      const bySource = new Map()
+      for (const mapping of config?.mappings ?? []) {
+        if (mapping.enabled === false) continue
+        const key = mapSourceKey(mapping.sourceProvider, mapping.sourceModel)
+        if (!bySource.has(key)) bySource.set(key, [])
+        bySource.get(key).push(mapping)
+      }
+      for (const base of bases) {
+        const list = bySource.get(mapSourceKey(base.provider, base.model)) ?? []
+        for (const mapping of list) {
+          const id = config?.idFollowsName === true
+            ? (mapDisplayName(mapping, config) || base.id)
+            : (mapping.alias || base.id)
+          out.push({ id, mapping })
+        }
+      }
+      return out
+    }
+
+    /** 与 Host buildMappedCatalog 的对外 ID 集合保持同一套规则。 */
+    function mapExposedIds(config, available) {
+      return mapExposedRecords(config, available).map(record => record.id)
+    }
+
+    function mapValidation(config, available) {
+      const errors = []
+      const counts = new Map()
+      for (const record of mapExposedRecords(config, available)) {
+        counts.set(record.id, (counts.get(record.id) ?? 0) + 1)
+      }
+      for (const [alias, count] of counts) {
+        if (count > 1) errors.push({ code: 'duplicate-alias', alias })
+      }
+      return errors
+    }
+
+    function mapNextId() {
+      try {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+          return crypto.randomUUID()
+        }
+      } catch {
+        /* 老浏览器没有 randomUUID：退回到时间戳 + 随机数 */
+      }
+      return `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+    }
+
+    /** DSH 提供商列表（保持目录里的出现顺序），每项带上模型数量。 */
+    function mapProviders(available) {
+      const byProvider = new Map()
+      for (const item of Array.isArray(available) ? available : []) {
+        if (!byProvider.has(item.provider)) {
+          byProvider.set(item.provider, { provider: item.provider, count: 0 })
+        }
+        byProvider.get(item.provider).count += 1
+      }
+      return [...byProvider.values()]
+    }
+
+    function mapModelsForProvider(available, provider) {
+      return (Array.isArray(available) ? available : [])
+        .filter(item => item.provider === provider)
+    }
+
+    function MapInput({ label, value, onChange, placeholder, hint, disabled, type, min, max, step, list }) {
+      const isNumber = type === 'number'
+      /**
+       * 数字框保留一份字符串草稿。
+       *
+       * 如果直接把 number 类型的受控 input 绑到数字上，输入「0.5」时浏览器在
+       * 「0.」这一帧给出空字符串，React 立刻把值写回 0，小数点就被吃掉了。
+       * 草稿只在解析后的数值真的变了时才同步，既能连续输入小数，也不会在
+       * 父组件从外部改值（保存归一化 / 放弃修改）时残留旧数字。
+       */
+      const [draft, setDraft] = useState(isNumber ? String(value ?? '') : '')
+      useEffect(() => {
+        if (!isNumber) return
+        const parsed = Number(draft)
+        if (!Number.isFinite(parsed) || parsed !== Number(value)) {
+          setDraft(String(value ?? ''))
+        }
+      }, [value, isNumber])
+
+      return h(
+        'div',
+        { className: 'lg-field' },
+        h('span', { className: 'lg-label' }, label),
+        h('input', {
+          className: 'lg-input',
+          type: type ?? 'text',
+          value: isNumber ? draft : (value ?? ''),
+          placeholder: placeholder ?? '',
+          disabled,
+          spellCheck: false,
+          autoComplete: 'off',
+          inputMode: isNumber ? 'decimal' : undefined,
+          ...(min === undefined ? {} : { min }),
+          ...(max === undefined ? {} : { max }),
+          ...(step === undefined ? {} : { step }),
+          ...(list === undefined ? {} : { list }),
+          onChange: event => {
+            const raw = event.target.value
+            if (isNumber) {
+              setDraft(raw)
+              const number = raw === '' ? 0 : Number(raw)
+              if (Number.isFinite(number)) onChange(number)
+            } else {
+              onChange(raw)
+            }
+          },
+        }),
+        hint ? h('div', { className: 'lg-hint', style: { margin: '4px 0 0' } }, hint) : null,
+      )
+    }
+
+    function MapSelect({ label, value, onChange, options, disabled }) {
+      return h(
+        'div',
+        { className: 'lg-field' },
+        h('span', { className: 'lg-label' }, label),
+        h(
+          'select',
+          {
+            className: 'lg-input',
+            value,
+            disabled,
+            onChange: event => onChange(event.target.value),
+          },
+          ...options.map((option, index) => h(
+            'option',
+            { key: `${option.value}:${index}`, value: option.value, disabled: option.disabled === true },
+            option.label,
+          )),
+        ),
+      )
+    }
+
+    function MappingCard({ mapping, available, config, saving, expanded, onToggle, onPatch, onRemove }) {
+      const base = available.find(item =>
+        item.provider === mapping.sourceProvider && item.model === mapping.sourceModel) ?? null
+      const fallbackId = base?.id ?? `${mapping.sourceProvider}/${mapping.sourceModel}`
+      const preview = mapDisplayName(mapping, config)
+      const followsName = config?.idFollowsName === true
+      const exposedId = followsName ? preview : (mapping.alias || fallbackId)
+
+      const providers = mapProviders(available)
+      const providerKnown = providers.some(item => item.provider === mapping.sourceProvider)
+      const providerOptions = [
+        { value: '', label: t('mapChooseProvider'), disabled: true },
+        ...providers.map(item => ({
+          value: item.provider,
+          label: t('mapProviderOption', { provider: item.provider, count: item.count }),
+        })),
+        ...(mapping.sourceProvider !== '' && !providerKnown
+          ? [{ value: mapping.sourceProvider, label: t('mapSourceMissing') }]
+          : []),
+      ]
+
+      const models = mapModelsForProvider(available, mapping.sourceProvider)
+      const modelKnown = models.some(item => item.model === mapping.sourceModel)
+      const modelOptions = [
+        { value: '', label: t('mapChooseModel'), disabled: true },
+        ...models.map(item => ({ value: item.model, label: `${item.model} — ${item.name}` })),
+        ...(mapping.sourceModel !== '' && !modelKnown
+          ? [{ value: mapping.sourceModel, label: t('mapSourceMissing') }]
+          : []),
+      ]
+
+      return h(
+        'div',
+        {
+          className: `lg-map-card ${expanded ? 'expanded' : 'collapsed'}`,
+          id: mapCardDomId(mapping.id),
+        },
+        h(
+          'div',
+          { className: 'lg-map-head' },
+          h('span', { className: `lg-badge${mapping.enabled ? ' on' : ''}` },
+            mapping.enabled ? t('mapEnabled') : t('mapDisabled')),
+          h('span', { className: 'lg-name', style: { flex: '1 1 auto', minWidth: 0 } }, preview),
+          h(
+            'button',
+            {
+              className: 'lg-btn-ghost',
+              type: 'button',
+              'aria-expanded': expanded,
+              'aria-controls': mapCardDomId(mapping.id),
+              onClick: onToggle,
+            },
+            expanded ? t('mapCollapse') : t('mapExpand'),
+          ),
+          h(
+            'button',
+            {
+              className: 'lg-btn-ghost',
+              type: 'button',
+              disabled: saving,
+              onClick: () => onRemove(mapping.id),
+            },
+            t('mapRemove'),
+          ),
+        ),
+        !expanded && h(
+          'div',
+          { className: 'lg-map-summary' },
+          h('span', null, `${mapping.sourceProvider} / ${mapping.sourceModel}`),
+          h('span', null, `${t('mapIdPreview')}: ${exposedId}`),
+          base === null && h('span', { className: 'lg-warn' }, t('mapUnavailable')),
+        ),
+        expanded && h(
+          'div',
+          { className: 'lg-map-body' },
+        h(
+          'div',
+          { className: 'lg-map-grid' },
+          h(MapSelect, {
+            label: t('mapSourceProvider'),
+            value: mapping.sourceProvider,
+            disabled: saving || providers.length === 0,
+            options: providerOptions,
+            onChange: providerId => {
+              const nextModels = mapModelsForProvider(available, providerId)
+              const first = nextModels[0]
+              if (first === undefined) return
+              onPatch({
+                sourceProvider: first.provider,
+                sourceModel: first.model,
+                provider: first.provider,
+                model: first.name || first.model,
+                alias: '',
+              })
+            },
+          }),
+          h(MapSelect, {
+            label: t('mapSourceModel'),
+            value: mapping.sourceModel,
+            disabled: saving || models.length === 0,
+            options: modelOptions,
+            onChange: modelId => {
+              const next = models.find(item => item.model === modelId)
+              if (next === undefined) return
+              onPatch({
+                sourceModel: next.model,
+                model: next.name || next.model,
+                alias: '',
+              })
+            },
+          }),
+          h(MapInput, {
+            label: t('mapAlias'),
+            value: followsName ? '' : mapping.alias,
+            placeholder: followsName
+              ? t('mapAliasFollowsName')
+              : t('mapAliasPlaceholder', { id: fallbackId }),
+            disabled: saving || followsName,
+            onChange: value => onPatch({ alias: value }),
+            hint: followsName ? t('mapAliasFollowsNameHint') : t('mapAliasHint'),
+          }),
+          h(MapInput, {
+            label: t('mapProviderLabel'),
+            value: mapping.provider,
+            disabled: saving,
+            onChange: value => onPatch({ provider: value }),
+          }),
+          h(MapInput, {
+            label: t('mapModelLabel'),
+            value: mapping.model,
+            disabled: saving,
+            onChange: value => onPatch({ model: value }),
+          }),
+          h(MapInput, {
+            label: t('mapLevel'),
+            value: mapping.level,
+            placeholder: t('mapLevelPlaceholder'),
+            disabled: saving,
+            list: 'lg-map-levels',
+            onChange: value => onPatch({ level: value }),
+          }),
+          h(MapInput, {
+            label: t('mapMultiplier'),
+            value: mapping.multiplier,
+            type: 'number',
+            min: 0,
+            max: 1000,
+            step: 0.01,
+            disabled: saving || mapping.free === true,
+            onChange: value => onPatch({ multiplier: value }),
+          }),
+          h(MapInput, {
+            label: t('mapLimitedUntil'),
+            value: mapping.limitedUntil,
+            type: 'date',
+            disabled: saving || mapping.limited !== true,
+            onChange: value => onPatch({ limitedUntil: value }),
+          }),
+        ),
+        h(
+          'div',
+          { className: 'lg-map-checks' },
+          h(Toggle, {
+            label: t('mapEnabled'),
+            checked: mapping.enabled,
+            disabled: saving,
+            onChange: value => onPatch({ enabled: value }),
+          }),
+          h(Toggle, {
+            label: t('mapLimited'),
+            checked: mapping.limited === true,
+            disabled: saving,
+            onChange: value => onPatch({ limited: value, ...(value ? {} : { limitedUntil: '' }) }),
+          }),
+          h(Toggle, {
+            label: t('mapFree'),
+            checked: mapping.free === true,
+            disabled: saving,
+            onChange: value => onPatch({ free: value }),
+          }),
+        ),
+        h(
+          'div',
+          { className: 'lg-map-preview' },
+          h('span', { className: 'lg-label' }, t('mapNamePreview')),
+          h('div', { className: 'lg-map-name' }, preview),
+          h('div', { className: 'lg-hint', style: { margin: '2px 0 0' } },
+            `${t('mapIdPreview')}: ${exposedId}`),
+          base === null && h('div', { className: 'lg-warn', style: { marginTop: 4 } }, t('mapUnavailable')),
+          mapping.limited === true && mapping.limitedUntil !== '' && !mapLimitedActive(mapping)
+            && h('div', { className: 'lg-warn', style: { marginTop: 4 } }, t('mapLimitedExpired')),
+        ),
+        ),
+      )
+    }
+
+    function ModelMapPage() {
+      useStyles()
+      const [payload, setPayload] = useState(null)
+      const [draft, setDraft] = useState(null)
+      const [error, setError] = useState('')
+      const [saving, setSaving] = useState(false)
+      const [dirty, setDirty] = useState(false)
+      const [saveMsg, setSaveMsg] = useState({ kind: '', text: '' })
+      /** 「添加映射」区的两级选择：先提供商，再模型。 */
+      const [addProvider, setAddProvider] = useState('')
+      const [addModel, setAddModel] = useState('')
+      /** 已展开的映射卡片 id；默认全部收起，只保留紧凑标题。 */
+      const [expandedIds, setExpandedIds] = useState([])
+
+      const load = useCallback(async () => {
+        try {
+          const data = await callApi('/models')
+          if (data?.ok === false) throw new Error(data.error ?? t('unknownReason'))
+          const available = Array.isArray(data.available) ? data.available : []
+          const firstProvider = available[0]?.provider ?? ''
+          const firstModel = mapModelsForProvider(available, firstProvider)[0]?.model ?? ''
+          setAddProvider(firstProvider)
+          setAddModel(firstModel)
+          setPayload({
+            config: data.config ?? MAP_EMPTY,
+            available,
+            effective: Array.isArray(data.effective) ? data.effective : [],
+          })
+          setDraft(data.config ?? MAP_EMPTY)
+          setExpandedIds([])
+          setDirty(false)
+          setSaveMsg({ kind: '', text: '' })
+          setError('')
+        } catch (e) {
+          setError(t('mapLoadFailed', { message: e.message }))
+        }
+      }, [])
+
+      useEffect(() => {
+        void load()
+      }, [load])
+
+      const update = useCallback((patch) => {
+        setDraft(previous => ({ ...(previous ?? MAP_EMPTY), ...patch }))
+        setDirty(true)
+        setSaveMsg({ kind: '', text: '' })
+      }, [])
+
+      const patchMapping = useCallback((id, patch) => {
+        setDraft(previous => ({
+          ...(previous ?? MAP_EMPTY),
+          mappings: (previous?.mappings ?? []).map(mapping =>
+            mapping.id === id ? { ...mapping, ...patch } : mapping),
+        }))
+        setDirty(true)
+        setSaveMsg({ kind: '', text: '' })
+      }, [])
+
+      const removeMapping = useCallback((id) => {
+        setDraft(previous => ({
+          ...(previous ?? MAP_EMPTY),
+          mappings: (previous?.mappings ?? []).filter(mapping => mapping.id !== id),
+        }))
+        setExpandedIds(previous => previous.filter(entry => entry !== id))
+        setDirty(true)
+        setSaveMsg({ kind: '', text: '' })
+      }, [])
+
+      const addMapping = useCallback((providerId, modelId) => {
+        const available = payload?.available ?? []
+        const base = available.find(item =>
+          item.provider === providerId && item.model === modelId)
+        if (base === undefined) return
+        const id = mapNextId()
+        setDraft(previous => {
+          const config = previous ?? MAP_EMPTY
+          const used = new Set(mapExposedIds(config, available))
+          let alias = base.id
+          let suffix = 2
+          while (used.has(alias)) {
+            alias = `${base.id}-${suffix}`
+            suffix += 1
+          }
+          const mapping = {
+            id,
+            enabled: true,
+            sourceProvider: base.provider,
+            sourceModel: base.model,
+            provider: base.provider,
+            model: base.name || base.model,
+            // 首次映射沿用原 ID；同一来源再加一条时自动给一个不冲突的后缀。
+            alias: alias === base.id ? '' : alias,
+            multiplier: 1,
+            limited: false,
+            limitedUntil: '',
+            free: false,
+            level: '',
+          }
+          return { ...config, mappings: [...(config.mappings ?? []), mapping] }
+        })
+        // 新建的卡片直接展开，方便紧接着填写倍率 / 标签。
+        setExpandedIds(previous => previous.includes(id) ? previous : [...previous, id])
+        setDirty(true)
+        setSaveMsg({ kind: '', text: '' })
+      }, [payload])
+
+      const save = useCallback(async () => {
+        setSaving(true)
+        setSaveMsg({ kind: 'warn', text: t('mapSaving') })
+        try {
+          const data = await callApi('/models', {
+            method: 'POST',
+            body: JSON.stringify({ config: draft }),
+          })
+          if (Array.isArray(data.errors) && data.errors.length > 0) {
+            setPayload(previous => ({
+              config: data.config ?? previous?.config ?? MAP_EMPTY,
+              available: data.available ?? previous?.available ?? [],
+              effective: data.effective ?? previous?.effective ?? [],
+            }))
+            setSaveMsg({ kind: 'bad', text: t('mapErrorsBlocked') })
+            return
+          }
+          if (data.saved === false) {
+            setSaveMsg({ kind: 'warn', text: t('savePartial', { error: data.error ?? t('unknownReason') }) })
+            return
+          }
+          setPayload({
+            config: data.config ?? draft,
+            available: data.available ?? payload?.available ?? [],
+            effective: data.effective ?? [],
+          })
+          setDraft(data.config ?? draft)
+          setDirty(false)
+          setSaveMsg({ kind: 'ok', text: t('mapSaved') })
+        } catch (e) {
+          setSaveMsg({ kind: 'bad', text: t('mapSaveFailed', { message: e.message }) })
+        } finally {
+          setSaving(false)
+        }
+      }, [draft, payload])
+
+      if (error !== '') {
+        return h(
+          'div',
+          { className: 'lg-card' },
+          h('p', { className: 'lg-title' }, t('mapTitle')),
+          h('p', { className: 'lg-status lg-bad', role: 'alert' }, error),
+          h('button', { className: 'lg-btn-ghost', onClick: () => { setError(''); void load() } }, t('mapRetry')),
+        )
+      }
+      if (payload === null || draft === null) {
+        return h(
+          'div',
+          { className: 'lg-card' },
+          h('p', { className: 'lg-title' }, t('mapTitle')),
+          h('p', { className: 'lg-sub' }, t('mapLoading')),
+        )
+      }
+
+      const available = payload.available
+      const mappings = Array.isArray(draft.mappings) ? draft.mappings : []
+      const parts = Array.isArray(draft.parts) ? draft.parts : []
+      const availableSet = new Set(available.map(item => mapSourceKey(item.provider, item.model)))
+      const orderedParts = [...parts, ...MAP_ALL_PARTS.filter(part => !parts.includes(part))]
+      const errors = mapValidation(draft, available)
+      const missingCount = mappings.filter(mapping =>
+        mapping.enabled !== false && !availableSet.has(mapSourceKey(mapping.sourceProvider, mapping.sourceModel))).length
+      const sampleMapping = mappings.find(mapping => mapping.enabled !== false) ?? mappings[0] ?? {
+        provider: 'DeepSeek',
+        model: 'deepseek-chat',
+        multiplier: 0.5,
+        limited: true,
+        limitedUntil: '',
+        free: false,
+        level: 'L2',
+      }
+      const sampleBase = available.find(item =>
+        item.provider === sampleMapping.sourceProvider && item.model === sampleMapping.sourceModel)
+      const sampleName = mapDisplayName(sampleMapping, draft)
+      const sampleId = draft.idFollowsName === true
+        ? sampleName
+        : (sampleMapping.alias
+          || sampleBase?.id
+          || `${sampleMapping.sourceProvider}/${sampleMapping.sourceModel}`)
+
+      const togglePart = (part, checked) => {
+        if (checked) {
+          if (!parts.includes(part)) update({ parts: [...parts, part] })
+        } else {
+          update({ parts: parts.filter(entry => entry !== part) })
+        }
+      }
+      const movePart = (part, delta) => {
+        const index = parts.indexOf(part)
+        const target = index + delta
+        if (index < 0 || target < 0 || target >= parts.length) return
+        const next = [...parts]
+        const [item] = next.splice(index, 1)
+        next.splice(target, 0, item)
+        update({ parts: next })
+      }
+
+      const toggleMappingCard = (id) => {
+        setExpandedIds(previous =>
+          previous.includes(id) ? previous.filter(entry => entry !== id) : [...previous, id])
+      }
+
+      /** 左侧导航点击：先展开目标卡片，再滚到它；已展开的只滚动。 */
+      const focusMappingCard = (id) => {
+        setExpandedIds(previous => previous.includes(id) ? previous : [...previous, id])
+        setTimeout(() => {
+          try {
+            const node = document.getElementById(mapCardDomId(id))
+            node?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+          } catch {
+            /* 没有 DOM（测试环境）或滚动失败都不影响展开状态 */
+          }
+        }, 0)
+      }
+
+      const expandAllMappings = () => setExpandedIds(mappings.map(mapping => mapping.id))
+      const collapseAllMappings = () => setExpandedIds([])
+
+      const addProviders = mapProviders(available)
+      const addModels = mapModelsForProvider(available, addProvider)
+      const addProviderOptions = addProviders.length === 0
+        ? [{ value: '', label: t('mapAddNone'), disabled: true }]
+        : [
+          { value: '', label: t('mapChooseProvider'), disabled: true },
+          ...addProviders.map(item => ({
+            value: item.provider,
+            label: t('mapProviderOption', { provider: item.provider, count: item.count }),
+          })),
+        ]
+      const addModelOptions = addModels.length === 0
+        ? [{ value: '', label: t('mapAddNone'), disabled: true }]
+        : [
+          { value: '', label: t('mapChooseModel'), disabled: true },
+          ...addModels.map(item => ({
+            value: item.model,
+            label: `${item.model} — ${item.name}`,
+          })),
+        ]
+
+      const statusBar = h(
+        'div',
+        { className: 'lg-statusbar', style: { marginBottom: 12 } },
+        h('span', { className: `lg-dot ${payload.effective.length > 0 ? 'on' : 'idle'}` }),
+        h('span', null, t('mapStatusModels', { count: payload.effective.length })),
+      )
+
+      const modeBlock = h(
+        'div',
+        { className: 'lg-block' },
+        h(
+          'div',
+          { className: 'lg-head' },
+          h('span', { className: 'lg-name' }, t('mapModeLabel')),
+          h('span', { className: 'lg-badge on' }, t('mapModeMapped')),
+        ),
+        h('p', { className: 'lg-hint', style: { marginBottom: 0 } }, t('mapModeMappedHint')),
+        h(
+          'div',
+          { style: { marginTop: 10 } },
+          h(Toggle, {
+            label: t('mapIdFollowsName'),
+            checked: draft.idFollowsName === true,
+            disabled: saving,
+            onChange: value => update({ idFollowsName: value }),
+          }),
+        ),
+        h('p', { className: 'lg-hint', style: { marginBottom: 0 } }, t('mapIdFollowsNameHint')),
+      )
+
+      const shapeBlock = h(
+        'div',
+        { className: 'lg-block' },
+        h(
+          'div',
+          { className: 'lg-head' },
+          h('span', { className: 'lg-name' }, t('mapNameShape')),
+          h('span', { className: 'lg-head-hint' }, t('mapNameShapeHint')),
+        ),
+        h(
+          'div',
+          { className: 'lg-part-row' },
+          ...parts.map((part, index) => h(
+            'span',
+            { key: part, className: 'lg-chip on' },
+            h(
+              'label',
+              { style: { display: 'inline-flex', alignItems: 'center', gap: 5, cursor: 'pointer' } },
+              h('input', {
+                type: 'checkbox',
+                checked: true,
+                onChange: () => togglePart(part, false),
+              }),
+              h('span', null, t(MAP_PART_LABEL_KEYS[part])),
+            ),
+            h(
+              'button',
+              {
+                className: 'lg-mini',
+                disabled: index === 0,
+                title: t('mapMoveUp'),
+                'aria-label': t('mapMoveUp'),
+                onClick: () => movePart(part, -1),
+              },
+              '↑',
+            ),
+            h(
+              'button',
+              {
+                className: 'lg-mini',
+                disabled: index === parts.length - 1,
+                title: t('mapMoveDown'),
+                'aria-label': t('mapMoveDown'),
+                onClick: () => movePart(part, 1),
+              },
+              '↓',
+            ),
+          )),
+        ),
+        orderedParts.some(part => !parts.includes(part)) && h(
+          'div',
+          { className: 'lg-part-row', style: { marginTop: 6 } },
+          ...orderedParts.filter(part => !parts.includes(part)).map(part => h(
+            'span',
+            { key: part, className: 'lg-chip' },
+            h(
+              'label',
+              { style: { display: 'inline-flex', alignItems: 'center', gap: 5, cursor: 'pointer' } },
+              h('input', {
+                type: 'checkbox',
+                checked: false,
+                onChange: () => togglePart(part, true),
+              }),
+              h('span', null, t(MAP_PART_LABEL_KEYS[part])),
+            ),
+          )),
+        ),
+        h(
+          'div',
+          { className: 'lg-map-grid', style: { marginTop: 10 } },
+          h(MapInput, {
+            label: t('mapSeparator'),
+            value: draft.separator,
+            disabled: saving,
+            onChange: value => update({ separator: value }),
+          }),
+        ),
+        h(
+          'div',
+          { className: 'lg-map-preview' },
+          h('span', { className: 'lg-label' }, t('mapPreview')),
+          h('div', { className: 'lg-map-name' }, sampleName),
+          h('div', { className: 'lg-hint', style: { margin: '2px 0 0' } },
+            `${t('mapIdPreview')}: ${sampleId}`),
+          h('div', { className: 'lg-hint', style: { margin: '2px 0 0' } }, t('mapPreviewHint')),
+        ),
+        parts.length === 0 && h('p', { className: 'lg-hint', style: { marginBottom: 0 } }, t('mapNameNoParts')),
+      )
+
+      const navBlock = h(
+        'nav',
+        { className: 'lg-map-nav', 'aria-label': t('mapNavLabel') },
+        h('div', { className: 'lg-map-nav-title' }, t('mapNavTitle')),
+        h(
+          'div',
+          { className: 'lg-map-nav-actions' },
+          h(
+            'button',
+            {
+              className: 'lg-mini',
+              type: 'button',
+              disabled: saving || mappings.length === 0,
+              onClick: expandAllMappings,
+            },
+            t('mapExpandAll'),
+          ),
+          h(
+            'button',
+            {
+              className: 'lg-mini',
+              type: 'button',
+              disabled: saving || mappings.length === 0,
+              onClick: collapseAllMappings,
+            },
+            t('mapCollapseAll'),
+          ),
+        ),
+        mappings.length === 0
+          ? h('p', { className: 'lg-hint', style: { margin: 0 } }, t('mapNavEmpty'))
+          : h(
+            'div',
+            { className: 'lg-map-nav-list' },
+            ...mappings.map(mapping => {
+              const label = mapDisplayName(mapping, draft) || t('mapUnnamed')
+              const isOpen = expandedIds.includes(mapping.id)
+              return h(
+                'button',
+                {
+                  key: mapping.id,
+                  type: 'button',
+                  className: `lg-map-nav-item${mapping.enabled === false ? ' off' : ''}${isOpen ? ' active' : ''}`,
+                  title: label,
+                  onClick: () => focusMappingCard(mapping.id),
+                },
+                h('span', { className: `lg-map-nav-dot${mapping.enabled === false ? '' : ' on'}` }),
+                h('span', { className: 'lg-map-nav-name' }, label),
+              )
+            }),
+          ),
+      )
+
+      const mapMain = h(
+        'div',
+        { className: 'lg-map-main' },
+        h(
+          'div',
+          { className: 'lg-map-add' },
+          h(MapSelect, {
+            label: t('mapSourceProvider'),
+            value: addProvider,
+            disabled: saving || addProviders.length === 0,
+            options: addProviderOptions,
+            onChange: providerId => {
+              setAddProvider(providerId)
+              const first = mapModelsForProvider(available, providerId)[0]
+              setAddModel(first?.model ?? '')
+              setSaveMsg({ kind: '', text: '' })
+            },
+          }),
+          h(MapSelect, {
+            label: t('mapSourceModel'),
+            value: addModel,
+            disabled: saving || addModels.length === 0,
+            options: addModelOptions,
+            onChange: modelId => {
+              setAddModel(modelId)
+              setSaveMsg({ kind: '', text: '' })
+            },
+          }),
+          h(
+            'button',
+            {
+              className: 'lg-btn',
+              type: 'button',
+              disabled: saving || addProvider === '' || addModel === '',
+              onClick: () => addMapping(addProvider, addModel),
+            },
+            t('mapAdd'),
+          ),
+        ),
+        mappings.length === 0 && h('p', { className: 'lg-hint' }, t('mapEmpty')),
+        ...mappings.map(mapping => h(MappingCard, {
+          key: mapping.id,
+          mapping,
+          available,
+          config: draft,
+          saving,
+          expanded: expandedIds.includes(mapping.id),
+          onToggle: () => toggleMappingCard(mapping.id),
+          onPatch: patch => patchMapping(mapping.id, patch),
+          onRemove: removeMapping,
+        })),
+      )
+
+      const mappingsBlock = h(
+        'div',
+        { className: 'lg-block' },
+        h(
+          'div',
+          { className: 'lg-head' },
+          h('span', { className: 'lg-name' }, t('mapMappings')),
+          h('span', { className: 'lg-head-hint' },
+            t('mapMappingCount', {
+              count: mappings.length,
+              enabled: mappings.filter(mapping => mapping.enabled !== false).length,
+            })),
+        ),
+        h('div', { className: 'lg-map-layout' }, navBlock, mapMain),
+      )
+
+      const saveBlock = h(
+        'div',
+        { className: 'lg-block' },
+        errors.length > 0 && h(
+          'div',
+          { className: 'lg-warnbar' },
+          ...errors.map(errorItem => h(
+            'div',
+            { key: `${errorItem.code}:${errorItem.alias}` },
+            t('mapDuplicateAlias', { alias: errorItem.alias }),
+          )),
+        ),
+        missingCount > 0 && h('p', { className: 'lg-hint' }, t('mapMissingSources', { count: missingCount })),
+        h(
+          'div',
+          { className: 'lg-toolbar', style: { marginBottom: 0 } },
+          h('span', { className: `lg-badge${dirty ? '' : ' on'}` },
+            dirty ? t('mapDirty') : t('mapSavedState')),
+          h(
+            'button',
+            {
+              className: 'lg-btn-ghost',
+              disabled: saving || !dirty,
+              onClick: () => {
+                setDraft(payload.config ?? MAP_EMPTY)
+                setExpandedIds([])
+                setDirty(false)
+                setSaveMsg({ kind: '', text: '' })
+              },
+            },
+            t('mapDiscard'),
+          ),
+          h(
+            'button',
+            {
+              className: 'lg-btn',
+              disabled: saving || !dirty || errors.length > 0,
+              onClick: save,
+            },
+            saving ? t('mapSaving') : t('mapSave'),
+          ),
+        ),
+        saveMsg.text !== '' && h(
+          'p',
+          { className: `lg-status lg-${saveMsg.kind === 'ok' ? 'ok' : saveMsg.kind === 'bad' ? 'bad' : 'warn'}` },
+          saveMsg.text,
+        ),
+      )
+
+      return h(
+        'div',
+        { className: 'lg-card' },
+        h(
+          'div',
+          { className: 'lg-header' },
+          h('p', { className: 'lg-title' }, t('mapTitle')),
+          h('p', { className: 'lg-sub' }, t('mapSubtitle')),
+        ),
+        h('datalist', { id: 'lg-map-levels' },
+          ...['L1', 'L2', 'L3', 'L4', 'L5'].map(level => h('option', { key: level, value: level }))),
+        statusBar,
+        modeBlock,
+        shapeBlock,
+        mappingsBlock,
+        saveBlock,
+      )
+    }
+
     /* ---------------------------- 插件体 ---------------------------- */
 
     const inject = ['slots', 'locale']
@@ -2005,6 +3194,26 @@ window.__ModuleLoader__.load({
         ctx.slots.register(
           { name: 'settings.section', id: 'llm-gateway', order: 37, label: () => t('nav'), locale: NS },
           () => h(SettingsPage),
+        ),
+      )
+
+      // MODEL_MAP_PATCH: 独立的「模型映射」设置分区 + 同款侧栏图标。
+      ctx.slots.inject('settings.section', () =>
+        ctx.slots.register(
+          { name: 'settings.section', id: 'llm-gateway-models', order: 38, label: () => t('mapNav'), locale: NS },
+          () => h(ModelMapPage),
+        ),
+      )
+      ctx.slots.inject('settings.section.icon', () =>
+        ctx.slots.register(
+          { name: 'settings.section.icon', id: 'llm-gateway-models', locale: NS },
+          props => h('img', {
+            src: NAV_ICON,
+            width: typeof props?.size === 'number' ? props.size : 16,
+            height: typeof props?.size === 'number' ? props.size : 16,
+            alt: '',
+            style: { display: 'block', borderRadius: 4 },
+          }),
         ),
       )
 

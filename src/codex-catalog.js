@@ -124,7 +124,10 @@ export function catalogEntryFor(template, model, index) {
   entry.slug = id;
   const groupLabel = group === 'buddy' ? 'Buddy' : group === 'deepseek' ? 'DeepSeek' : 'Free';
   const rawName = typeof model.name === 'string' && model.name !== '' ? model.name : id;
-  entry.display_name = `${groupLabel} · ${rawName}`;
+  // MODEL_MAP_PATCH: display_name（映射生成的展示名直接使用，不再叠加分组前缀）
+  entry.display_name = typeof model.display_name === 'string' && model.display_name !== ''
+    ? model.display_name
+    : `${groupLabel} · ${rawName}`;
   entry.visibility = 'list';
   entry.supported_in_api = true;
   entry.description = `${group} group model exposed by the local DSH LLM gateway`;
@@ -200,6 +203,8 @@ export function fromInternalEntry(entry) {
   return {
     id: entry?.publicId,
     name: entry?.name,
+    // MODEL_MAP_PATCH: 映射展示名（无映射时为 undefined，仍回落到分组名）
+    display_name: entry?.displayName,
     context_length: entry?.contextWindow,
     max_output_tokens: entry?.maxTokens,
     reasoning_supported_efforts: entry?.slots,

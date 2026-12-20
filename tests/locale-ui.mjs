@@ -13,8 +13,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(
-  '/Users/zhaochen/Documents/deepseek-harness/default-workspace/bundles/dsh-llm-gateway/client.js', 'utf8');
+const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 
 let hookIndex = 0;
 let states = [];

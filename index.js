@@ -23,6 +23,9 @@ import { starRepository } from './src/notify/star.js';
 import { installedConflicts } from './src/notify/peers.js';
 import { createStreamCollector, summarizeCollected, tapStream } from './src/notify/stream-tap.js';
 import { catalogEntryFor, fromInternalEntry } from './src/codex-catalog.js';
+// MODEL_MAP_PATCH: imports（模型映射）
+import { buildMappedCatalog, normalizeModelMap, validateModelMap } from './src/model-map.js';
+import { createModelMapStore } from './src/model-map-store.js';
 
 export const name = 'dsh-llm-gateway';
 
@@ -1914,6 +1917,13 @@ export function apply(ctx, rawConfig) {
     readPatchConfig: () => rawConfig?.notify ?? {},
     log,
   });
+  // MODEL_MAP_PATCH: 模型映射配置独立落盘，保存时只清目录缓存，不重启网关。
+  const modelMapStore = createModelMapStore({
+    filePath: join(homedir(), '.dsh', 'dsh-llm-gateway.models.json'),
+    readPatchConfig: () => rawConfig?.modelMap ?? {},
+    log,
+  });
+
   const notifier = createNotifier({
     readConfig: () => notifyStore.read(),
     log,
@@ -1934,7 +1944,9 @@ export function apply(ctx, rawConfig) {
     }
   }
 
+  // MODEL_MAP_PATCH: base cache（映射前目录）
   let cache = [];
+  let baseCache = [];
   let cacheAt = 0;
   let inflight = null;
 
@@ -2011,9 +2023,17 @@ export function apply(ctx, rawConfig) {
         log(`listModels(${provider}) failed: ${String(error)}`);
       }
     }
-    cache = entries;
+    baseCache = entries;
+    let effective = entries;
+    try {
+      // MODEL_MAP_PATCH: 只改对外目录，不改变上游 provider/model。
+      effective = buildMappedCatalog(entries, modelMapStore.read()).entries;
+    } catch (error) {
+      log(`模型映射应用失败，回落到原始目录：${String(error)}`);
+    }
+    cache = effective;
     cacheAt = Date.now();
-    return entries;
+    return cache;
   }
 
   async function listModels() {
@@ -2586,7 +2606,9 @@ export function apply(ctx, rawConfig) {
      * 意图。但如果新列表连现有的一半都不到，更可能是某个 provider 还没挂上，
      * 而不是用户真删了那么多。留一条日志让人能看见被跳过了什么。
      */
-    if (wantedIds.length * 2 < currentIds.length) {
+    // MODEL_MAP_PATCH: shrink guard（mapped 模式只导出少数模型是用户意图，不按 provider 掉线跳过）
+    const mapMode = modelMapStore.read().mode;
+    if (mapMode !== 'mapped' && wantedIds.length * 2 < currentIds.length) {
       log(`Codex 目录同步跳过：新列表只有 ${wantedIds.length} 个模型，不足现有的 `
         + `${currentIds.length} 个的一半，疑似 provider 未就绪`);
       return;
@@ -2706,6 +2728,89 @@ export function apply(ctx, rawConfig) {
         settings: notifier.currentConfig(),
         status: await gatewayStatus(),
         viewers: notifier.viewers,
+      });
+    });
+
+    // MODEL_MAP_PATCH: 模型映射 API。GET 返回 DSH 原始目录 + 当前生效目录 + 映射配置；
+    // POST 保存整份配置并清缓存，不触发 reconcile，不中断正在跑的请求。
+    const publicModelView = (entry) => ({
+      id: entry.publicId,
+      provider: entry.provider,
+      model: entry.model,
+      name: entry.name,
+      group: entry.group,
+      contextWindow: entry.contextWindow,
+      maxTokens: entry.maxTokens,
+      ...(entry.basePublicId === undefined ? {} : { baseId: entry.basePublicId }),
+      ...(entry.mapped ? {
+        mapped: true,
+        mappingId: entry.mappingId,
+        multiplier: entry.mapping?.multiplier,
+        limited: entry.mapping?.limited,
+        limitedActive: entry.mapping?.limitedActive,
+        limitedUntil: entry.mapping?.limitedUntil,
+        free: entry.mapping?.free,
+        level: entry.mapping?.level,
+      } : {}),
+    });
+
+    register(`${API_PREFIX}/models`, async (request, response) => {
+      if (request.method === 'GET' || request.method === 'HEAD') {
+        await listModels();
+        const config = normalizeModelMap(modelMapStore.read());
+        sendJson(response, 200, {
+          ok: true,
+          config,
+          available: baseCache.map(publicModelView),
+          effective: cache.map(publicModelView),
+          errors: validateModelMap(config, baseCache),
+        });
+        return;
+      }
+      if (request.method !== 'POST') {
+        sendJson(response, 405, { error: '只接受 GET / POST' });
+        return;
+      }
+
+      let body;
+      try {
+        body = await readBody(request);
+      } catch {
+        sendJson(response, 400, { error: '请求体不是合法 JSON' });
+        return;
+      }
+      const config = normalizeModelMap(body?.config ?? body);
+      await listModels();
+      const errors = validateModelMap(config, baseCache);
+      if (errors.length > 0) {
+        // 带上 error：设置页的 callApi 在非 2xx 且没有 error 字段时会丢掉 errors，
+        // 界面只能显示一个没有说明的 HTTP 400。errors 仍保留给界面逐条展示。
+        sendJson(response, 400, { ok: false, error: '模型映射校验失败', errors });
+        return;
+      }
+
+      const written = modelMapStore.write(config);
+      // 只清目录缓存：下一次 /v1/models 或推理请求就会重新计算映射。
+      cacheAt = 0;
+      cache = [];
+      await listModels();
+      // Codex 读的是静态目录；映射改完后顺手同步，不必等下一次重启。
+      try {
+        await syncCodexCatalog();
+      } catch (error) {
+        log(`模型映射保存后同步 Codex 目录失败：${error instanceof Error ? error.message : String(error)}`);
+      }
+      log(`模型映射已更新：${config.mappings.length} 条，模式 ${config.mode}`
+        + `${written.ok ? '' : `（仅内存，写盘失败：${written.detail}）`}`);
+      sendJson(response, written.ok ? 200 : 500, {
+        ok: written.ok,
+        saved: written.ok,
+        ...(written.ok ? {} : { error: written.detail ?? '配置写入失败' }),
+        config: written.config ?? config,
+        available: baseCache.map(publicModelView),
+        effective: cache.map(publicModelView),
+        errors: validateModelMap(written.config ?? config, baseCache),
+        status: await gatewayStatus(),
       });
     });
 

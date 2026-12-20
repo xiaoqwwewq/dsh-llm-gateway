@@ -75,11 +75,15 @@ __plugin.apply(ctx);
 console.log('注册的 slot:', registered.map(r => `${r.opts.name}#${r.opts.id}`).join(', '));
 // 三个：设置页 + 侧栏图标 + 闪动覆层。
 // 侧栏图标走 `settings.section.icon`，是设置页那项能显示插件图标的原因。
-assert.equal(registered.length, 3, '应当注册 3 个 slot（设置页 + 侧栏图标 + 闪动覆层）');
+assert.equal(registered.length, 5, '应当注册 5 个 slot（网关设置页 + 模型映射页 + 两个侧栏图标 + 闪动覆层）');
 assert.ok(
   registered.some((r) => r.opts.name === 'settings.section.icon' && r.opts.id === 'llm-gateway'),
   '必须有 id 与 section 一致的侧栏图标',
 );
+assert.ok(registered.some((r) => r.opts.name === 'settings.section' && r.opts.id === 'llm-gateway-models'),
+  '必须有独立的模型映射设置分区');
+assert.ok(registered.some((r) => r.opts.name === 'settings.section.icon' && r.opts.id === 'llm-gateway-models'),
+  '模型映射分区必须有侧栏图标');
 
 // 渲染设置页：配置加载前（settings === null）不应抛
 /**
@@ -111,6 +115,10 @@ for (const props of [undefined, {}]) {
   const tree = render(page.component, props);
   assert.ok(tree && tree.type, '设置页必须返回一个元素');
 }
+const mapPage = registered.find(r => r.opts.id === 'llm-gateway-models');
+assert.ok(mapPage, '必须有模型映射页的 slot');
+const mapTree = render(mapPage.component, undefined);
+assert.ok(mapTree && mapTree.type, '模型映射页加载中分支必须返回元素');
 const veilTree = render(veil.component, { store: { subscribe: () => () => {}, get: () => null } });
 assert.ok(veilTree && veilTree.type, '覆层必须返回一个元素');
 
